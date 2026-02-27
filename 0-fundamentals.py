@@ -1,24 +1,23 @@
-def eval_polynomial(coefficients: list[float], x: float) -> float:
-    """Evaluates a polynomial with horner's method.
+import numpy as np
 
-    Args:
-        coefficients (list[float]): coefficients of the polynomial in degree order
-        x (float): number to evaluate in the polynomial
 
-    Returns:
-        float: result of evaluating x in the polynomial
-    """
-    if not coefficients:
-        raise ValueError("Coefficients must not be empty")
-
+def eval_polynomial(coefficients: list[float], base: list[float], x: float) -> float:
     reversed_coefficients = reversed(coefficients)
+    reversed_base = reversed(base)
+
     result = next(reversed_coefficients)
     for c in reversed_coefficients:
-        result = x * result + c
+        result = c + (x - next(reversed_base)) * result
 
     return result
 
 
-x = 1.00001
-print(eval_polynomial([1 for _ in range(51)], 1.00001))
-print((x**51 - 1) / (x - 1))
+def sec(x):
+    return 1 / np.cos(x)
+
+
+x = 1
+print((1 - sec(x)) / np.tan(x) ** 2)
+
+
+print((1 - (1 - x**3)) / x)
